@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+    <h1><i class="fa-solid fa-fire"></i> Popular Posts</h1>
+</div>
+
+<% if (posts.length === 0) { %>
+    <p>No popular posts currently.</p>
+<% } else { %>
+    <div class="posts-grid">
+        <% posts.forEach(post => { %>
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="post-author-info">
+                        <span class="post-author-name"><%= post.author || 'Anonymous User' %></span>
+                        <span class="post-time"><i class="fa-regular fa-clock"></i> <%= new Date(post.timestamp).toLocaleDateString() %></span>
+                    </div>
+                </div>
+                
+                <div class="post-content">
+                    <h3 class="post-text"><%= post.text || 'Untitled Post' %></h3>
+                    <p class="post-desc"><%= post.additionalContent ? post.additionalContent.substring(0, 100) + '...' : '' %></p>
+                </div>
+
+                <% if (post.imagePath) { %>
+                    <img src="<%= post.imagePath %>" class="post-image" alt="Post Image">
+                <% } %>
+                
+                <div class="post-footer">
+                    <form action="/posts/<%= post.id %>/like" method="POST" class="like-form">
+                        <button type="submit" class="action-btn like-btn">
+                            <i class="fa-solid fa-heart" style="color:var(--accent-purple);"></i> <span class="like-count"><%= post.likes %></span>
+                        </button>
+                    </form>
+                    <div class="right-actions">
+                        <a href="/posts/<%= post.id %>" class="action-btn" title="View Post"><i class="fa-regular fa-eye"></i></a>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

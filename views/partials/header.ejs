@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social App</title>
+    <link rel="icon" type="image/x-icon" href="/icon/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/posts">SocialApp</a>
+    </div>
+    <div class="nav-links">
+        <a href="/posts" class="<%= currentPath === '/' ? 'active' : '' %>">Feed</a>
+        <a href="/posts/popular" class="<%= currentPath === '/popular' ? 'active' : '' %>">Popular</a>
+        <a href="/posts/trending" class="<%= currentPath === '/trending' ? 'active' : '' %>">Trending</a>
+        <a href="/posts/new" class="btn">Create Post</a>
+    </div>
+</nav>
+
+<main class="container">

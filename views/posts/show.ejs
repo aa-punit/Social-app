@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+    <a href="/posts" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Feed</a>
+    <div class="btn-group">
+        <a href="/posts/<%= post.id %>/edit" class="btn"><i class="fa-solid fa-pen"></i> Edit</a>
+    </div>
+</div>
+
+<div class="post-detail">
+    <% if (post.imagePath) { %>
+        <img src="<%= post.imagePath %>" class="post-detail-image" alt="Post Image">
+    <% } %>
+    
+    <div class="post-detail-content">
+        <h1 style="color:var(--accent); margin-bottom: 1rem;"><%= post.text || 'Untitled Post' %></h1>
+        <div class="post-meta" style="font-size: 1rem; color: #bbb;">
+            <span><i class="fa-regular fa-clock"></i> <%= new Date(post.timestamp).toLocaleString() %></span>
+            <span><i class="fa-solid fa-heart" style="color:var(--accent-purple);"></i> <span class="like-count"><%= post.likes %></span> Likes</span>
+        </div>
+        
+        <div style="font-size: 1.1rem; line-height: 1.8; margin-top: 1.5rem;">
+            <%= post.additionalContent || 'No additional content provided.' %>
+        </div>
+        
+        <form action="/posts/<%= post.id %>/like" method="POST" class="like-form" style="margin-top: 2rem;">
+            <button type="submit" class="btn"><i class="fa-solid fa-heart"></i> Like Post</button>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

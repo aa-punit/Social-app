@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<div style="background-color: var(--card-bg); padding: 4rem 2rem; border-radius: 16px; border: 1px solid var(--card-border); max-width: 600px; margin: 4rem auto; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+    <h1 style="font-size: 4rem; color: #ff4e50; margin-bottom: 1rem; text-shadow: 0 0 15px rgba(255, 78, 80, 0.4);">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </h1>
+    <h2 style="font-size: 2.2rem; margin-bottom: 1rem; color: var(--text-light);"><%= error.status %> - <%= error.message %></h2>
+    <p style="color: rgba(253, 240, 247, 0.8); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.6;">
+        We couldn't process this request. The page might have been moved, or something went wrong on our end.
+    </p>
+    <a href="/posts" class="btn" style="padding: 0.8rem 1.5rem; font-size: 1.1rem;">
+        <i class="fa-solid fa-home"></i> Back to Feed
+    </a>
+</div>
+
+<%- include('partials/footer') %>
