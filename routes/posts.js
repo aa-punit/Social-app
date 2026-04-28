@@ -5,10 +5,17 @@ const path = require('path');
 const Post = require('../models/post');
 const fs = require('fs');
 
-const uploadDir = process.env.UPLOAD_DIR || 'uploads';
-const uploadsDir = path.join(__dirname, '..', uploadDir);
-if (!fs.existsSync(uploadsDir)){
-    fs.mkdirSync(uploadsDir, { recursive: true });
+// Vercel's filesystem is read-only — only /tmp is writable
+const uploadsDir = process.env.VERCEL
+    ? '/tmp/uploads'
+    : path.join(__dirname, '..', process.env.UPLOAD_DIR || 'uploads');
+
+try {
+    if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+    }
+} catch (err) {
+    console.warn('Could not create uploads directory:', err.message);
 }
 
 const storage = multer.diskStorage({
