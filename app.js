@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const methodOverride = require('method-override');
@@ -39,5 +41,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`[${process.env.NODE_ENV || 'development'}] Server is running on ${process.env.APP_URL || `http://localhost:${PORT}`}`);
 });

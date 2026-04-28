@@ -5,7 +5,8 @@ const path = require('path');
 const Post = require('../models/post');
 const fs = require('fs');
 
-const uploadsDir = path.join(__dirname, '../uploads');
+const uploadDir = process.env.UPLOAD_DIR || 'uploads';
+const uploadsDir = path.join(__dirname, '..', uploadDir);
 if (!fs.existsSync(uploadsDir)){
     fs.mkdirSync(uploadsDir, { recursive: true });
 }
@@ -18,7 +19,11 @@ const storage = multer.diskStorage({
         cb(null, Date.now() + path.extname(file.originalname));
     }
 });
-const upload = multer({ storage: storage });
+const maxFileSizeMB = parseInt(process.env.MAX_FILE_SIZE_MB || '5', 10);
+const upload = multer({
+    storage: storage,
+    limits: { fileSize: maxFileSizeMB * 1024 * 1024 }
+});
 
 router.get('/popular', (req, res) => {
     const posts = Post.popular();
